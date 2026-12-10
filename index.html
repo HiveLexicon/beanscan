@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hive Lexicon</title>
+<meta name="claude:search" content="An unofficial fan wiki for the Roblox game Spelling Bee! by Bean's Can, listing all 1,092 words across the Beginner, Novice, Moderate, Advanced, Expert, Genius and Master difficulties. Visitors search and filter the word lists, tap a word to hear it, and drill spelling in a listen-and-type practice mode. Styled like a honeycomb hive with honey gold, wax and dark propolis colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, buzzing, kid-friendly but tidy — a fan wiki that wants you to practise.
+   IDEA: a beehive frame — each difficulty is a comb cell, words are stored like honey.
+   PICTURE: a hand-drawn honeycomb of seven cells (one per difficulty) with a bee on a dotted flight path.
+   COLOUR and TYPE: honey gold field, wax-pale body, dark propolis ink, lavender flower accent; Lilita One + Nunito.
+   LAYOUT: disclaimer strip, sticky nav, comb hero, word hive with filters, practice booth, game guide, legend, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff7e0,#17110a);--card:light-dark(#fffdf6,#241a0d);--ink:light-dark(#2b1a06,#fbeed0);--soft:light-dark(#6b5532,#cdb88f);--honey:light-dark(#f7b21b,#e8a20e);--honey2:light-dark(#ffd560,#7a5208);--wax:light-dark(#fde8a8,#33250f);--line:light-dark(#ecd391,#4a3714);--flower:light-dark(#6c3fd1,#b79bff);--danger:light-dark(#c62828,#ff7a7a);--ok:light-dark(#1f7a3a,#7ee29b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+a{color:var(--flower)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--flower);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:var(--bg);padding:12px max(5vw,16px);font-weight:600;font-size:15px}
+.note p{max-width:1240px;margin:0 auto}.note b{color:var(--honey)}
+</style>
+<div class="note" role="note"><p><b>Note:</b> We do NOT encourage using this wiki to cheat; the words here are only meant for you to practice, and we are in no way affiliated, endorsed, or sponsored by Bean's Can to release the word list.</p></div>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--honey);border-bottom:3px solid var(--ink)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px)}
+.brand{font-family:"Lilita One";font-size:22px;color:#2b1a06;text-decoration:none;flex:none;display:flex;gap:8px;align-items:center}
+.links{display:flex;gap:4px}
+.links a{color:#2b1a06;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{background:#ffe08a}
+@media(max-width:900px){nav.top{position:static}}
+@media(max-width:600px){nav.top .wrap{flex-wrap:wrap;gap:4px}}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1 24,7 24,19 13,25 2,19 2,7" fill="#2b1a06"/><polygon points="13,6 19,9.5 19,16.5 13,20 7,16.5 7,9.5" fill="#ffd560"/></svg>The Hive Lexicon</a>
+  <div class="links scroll"><a href="#words">Word hive</a><a href="#practice">Practice</a><a href="#guide">Game guide</a><a href="#rewards">Stars &amp; crates</a><a href="#legend">Legend</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--honey);color:#2b1a06;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:.25em}
+.hero p{font-size:17px;max-width:46ch;margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.stat{background:#2b1a06;color:#ffd560;border-radius:14px;padding:8px 14px;font-weight:800}
+.stat span{display:block;font-family:"Lilita One";font-size:26px;font-weight:400;line-height:1}
+.comb{width:100%;height:auto;display:block}
+.comb .cell{cursor:pointer}.comb .cell polygon{transition:transform .2s;transform-origin:center;transform-box:fill-box}
+.comb .cell:hover polygon.face,.comb .cell:focus polygon.face{transform:scale(1.05)}
+.comb text{font-family:"Lilita One";pointer-events:none}
+.bee{animation:buzz 6s ease-in-out infinite}
+@keyframes buzz{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,8px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Every word in the hive</h1>
+    <p>An unofficial, fan-made word wiki for <b>Spelling Bee!</b> by Bean's Can on Roblox. Browse all seven difficulties, tap any word to hear it, then test yourself in the practice booth.</p>
+    <div class="stats"><div class="stat"><span>1,092</span>words</div><div class="stat"><span>7</span>difficulties</div><div class="stat"><span>Nov 12, 2026</span>list current to</div></div>
+  </div>
+  <svg class="comb" id="comb" viewBox="0 0 640 420" role="img" aria-label="Honeycomb with one cell per difficulty; select a cell to open that word list"></svg>
+</div></header>
+
+<style>
+.words{background:var(--bg)}
+.tabs{display:flex;gap:6px;margin:6px 0 14px}
+.tab{border:2px solid var(--ink);background:var(--card);border-radius:12px 12px 4px 4px;padding:9px 14px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:44px;display:flex;gap:6px;align-items:center}
+.tab small{opacity:.7;font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.hx{width:14px;height:15px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-grid;place-items:center;background:currentColor;flex:none}.hx b{width:10px;height:11px;clip-path:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filters input[type=search],.filters select{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
+.filters input[type=search]{flex:1 1 240px}
+.chk{display:flex;gap:6px;align-items:center;font-weight:600;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--flower)}
+.count{color:var(--soft);font-weight:600;margin:0 0 10px}
+.hive{background-color:var(--wax);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23d9a520' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E");border:3px solid var(--ink);border-radius:20px;padding:14px;min-height:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.w{all:unset;box-sizing:border-box;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere;min-height:44px}
+.w:hover{border-color:var(--honey);box-shadow:0 2px 0 var(--honey)}
+.w:focus-visible{outline:3px solid var(--flower)}
+.dot{flex:none;width:12px;height:13px;margin-top:5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.w b{font-weight:800;display:block;line-height:1.3}
+.w em{display:block;font-style:normal;font-size:13px;color:var(--soft);line-height:1.3}
+.lvl{font-size:13px;font-weight:800;color:var(--flower)}
+.empty{text-align:center;padding:40px 10px;font-weight:600;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;padding:12px 20px;border-radius:12px;font-weight:800;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<section class="words band" id="words"><div class="wrap">
+  <h2>The word hive</h2>
+  <p style="margin-top:0;max-width:70ch">Words are grouped the way the game groups them. A slash means the game accepts any of the spellings (homophones or US/UK variants). Tap a word to hear it read aloud by your device.</p>
+  <div class="tabs scroll" role="tablist" id="tabs"></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search words…" aria-label="Search words">
+    <select id="upd" aria-label="Filter by update"></select>
+    <select id="sort" aria-label="Sort"><option value="az">A to Z</option><option value="za">Z to A</option><option value="len">Longest first</option><option value="short">Shortest first</option></select>
+    <label class="chk"><input type="checkbox" id="na"> No-audio words only</label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="hive"><div class="grid" id="grid"></div></div>
+</div></section>
+<div class="toast" id="toast"></div>
+
+<style>
+.practice{background:var(--ink);color:var(--bg)}
+.practice h2{color:var(--honey)}
+.booth{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:10px}
+.panel{background:color-mix(in srgb,var(--bg) 8%,transparent);border:2px solid color-mix(in srgb,var(--honey) 60%,transparent);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:800;cursor:pointer;background:var(--honey);color:#2b1a06}
+.btn.ghost{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 40%,transparent)}
+.practice select{background:var(--bg);color:var(--ink);border:0;border-radius:12px;padding:10px 12px;min-height:44px}
+#ans{width:100%;font-size:24px;padding:14px 16px;border-radius:14px;border:3px solid var(--honey);background:var(--bg);color:var(--ink);font-family:Nunito;font-weight:800;letter-spacing:.04em}
+.fb{min-height:56px;font-size:18px;font-weight:800;margin-top:12px}
+.fb .good{color:#7ee29b}.fb .bad{color:#ff8a8a}
+.hint{font-size:15px;opacity:.85;min-height:24px}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.score div{background:color-mix(in srgb,var(--honey) 18%,transparent);border-radius:14px;padding:12px}
+.score span{display:block;font-family:"Lilita One";font-size:clamp(30px,5vw,44px);color:var(--honey);line-height:1}
+.tips{font-size:15px;opacity:.9;margin:14px 0 0;padding-left:18px}
+@media(max-width:760px){.booth{grid-template-columns:1fr}}
+</style>
+<section class="practice band" id="practice"><div class="wrap">
+  <h2>Practice booth</h2>
+  <p style="margin-top:0;max-width:65ch">Just like a round in the game: hear a word, spell it, press Enter. No peeking at the list — that's the point!</p>
+  <div class="booth">
+    <div class="panel">
+      <div class="row">
+        <select id="pdiff" aria-label="Practice difficulty"></select>
+        <button class="btn" id="hear">🔊 Hear word</button>
+        <button class="btn ghost" id="slow">Slower</button>
+      </div>
+      <form id="pform" autocomplete="off">
+        <input id="ans" aria-label="Type the spelling" placeholder="Type what you hear" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <div class="row" style="margin-top:12px">
+          <button class="btn" type="submit">Check</button>
+          <button class="btn ghost" type="button" id="hintb">Hint</button>
+          <button class="btn ghost" type="button" id="skip">Reveal &amp; skip</button>
+        </div>
+      </form>
+      <div class="hint" id="hint"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <div class="score">
+        <div><span id="sStreak">0</span>current streak</div>
+        <div><span id="sBest">0</span>best streak</div>
+        <div><span id="sRight">0</span>correct</div>
+        <div><span id="sAcc">–</span>accuracy</div>
+      </div>
+      <ul class="tips">
+        <li>Uses your device's built-in voice, so pronunciation may differ a little from the game's narrator.</li>
+        <li>For homophones (like <i>Air / Heir</i>) any accepted spelling counts.</li>
+        <li>Capital letters don't matter.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.guide .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.card p{margin:0 0 10px}.card ul{margin:0;padding-left:20px}
+.warn{border-color:var(--danger)}
+.warn h3{color:var(--danger)}
+code{background:var(--wax);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+</style>
+<section class="guide band" id="guide"><div class="wrap">
+  <h2>How the game works</h2>
+  <div class="cols">
+    <div class="card"><h3>A round</h3><p>Players take turns spelling the word the narrator says. You only get the pronunciation and a definition — not the word itself — and a short timer auto-submits whatever you've typed.</p><p>A wrong spelling knocks you out of the round. The last player standing wins a crown and starts a win streak.</p></div>
+    <div class="card"><h3>Charg mode</h3><p>Typing <code>Chargoggagoggmanchauggagoggchaubunagungamaugg</code> in chat turns on Charg mode for you, giving a 1 in 45 chance of being handed that monster lake name on any difficulty. Type it again to switch it off. In Master it can show up either way.</p><p style="margin:0;font-size:14px;color:var(--soft)">Try typing it in the search box above. 🐝</p></div>
+    <div class="card"><h3>Stats &amp; leaderboards</h3><ul><li><b>All Time Correct</b> and <b>Weekly Correct</b> boards each show the top 50.</li><li>Top-50 players get free word corrections while they stay on the board.</li><li>The Stats button shows playtime, best streak, wins, accuracy, global rank and ducks found.</li><li>Daily rewards give Stars for each day you join.</li></ul></div>
+    <div class="card warn"><h3>Don't speed-cheat</h3><p>Typing a word of 8+ letters faster than 400 WPM gets you banned, and you'd have to appeal in the game's Discord. (Over 300 WPM just earns a chat shout-out.)</p><p style="margin:0">Practising here is the honest way to get faster.</p></div>
+  </div>
+</div></section>
+
+<style>
+.rewards{background:var(--wax)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font-family:"Lilita One";font-weight:400;font-size:17px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.pill small{color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<section class="rewards band" id="rewards"><div class="wrap">
+  <h2>Stars, crates and shop</h2>
+  <div class="guide"><div class="cols">
+    <div class="card"><h3>Stars per correct word</h3>
+      <table><thead><tr><th>Difficulty</th><th style="text-align:right">Stars</th></tr></thead><tbody id="starT"></tbody></table></div>
+    <div class="card"><h3>Crates</h3><p>Crates unlock death effects and fonts. Owning everything in a rarity refunds Stars instead.</p>
+      <table class="stack"><thead><tr><th>Crate</th><th>Cost</th><th>Odds</th></tr></thead><tbody>
+        <tr><td>Crate I</td><td>250 Stars / 5 Robux</td><td>55% Common, 30% Uncommon, 15% Rare</td></tr>
+        <tr><td>Crate II</td><td>350 Stars / 10 Robux</td><td>60% Uncommon, 25% Rare, 15% Epic</td></tr>
+        <tr><td>Crate III</td><td>500 Stars / 15 Robux</td><td>65% Epic, 34% Golden, 1% Godly</td></tr>
+      </tbody></table></div>
+    <div class="card"><h3>Death effects</h3><div class="pills" id="fx"></div><p style="margin-top:10px;font-size:14px;color:var(--soft)">Duck comes from finding every duck across all maps; Orb from the Halloween Maze side game.</p></div>
+    <div class="card"><h3>Fonts</h3><div class="pills" id="fonts"></div></div>
+    <div class="card"><h3>Gamepasses</h3>
+      <table><tbody>
+        <tr><td><b>Word Corrections</b><br><span style="color:var(--soft)">Shows the right spelling after you lose</span></td><td class="n">79 Robux</td></tr>
+        <tr><td><b>Instant Crate Open</b><br><span style="color:var(--soft)">Skips the crate animation</span></td><td class="n">99 Robux</td></tr>
+        <tr><td><b>Unlock All Fonts</b><br><span style="color:var(--soft)">Every cosmetic font, instantly</span></td><td class="n">139 Robux</td></tr>
+      </tbody></table>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--soft)">The shop also sells 6 emotes and microphones (the Chaos mic is 90,000 Stars or 449 Robux). Gems were removed in the 2025 Halloween update.</p></div>
+  </div></div>
+</div></section>
+
+<style>
+.legend .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px 18px;margin-top:8px}
+.lg div{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.lg .dot{width:16px;height:18px;margin-top:3px}
+.lg small{display:block;color:var(--soft)}
+</style>
+<section class="legend band" id="legend"><div class="wrap">
+  <h2>Update legend</h2>
+  <p style="margin-top:0;max-width:70ch">The little hex next to each word shows which update added it. "Week" numbers mark the Word Wednesday drops, which added one word per difficulty each week. "No audio" words were added without a voice clip in-game; this includes every word from the Halloween 2026 update except Chronicinflammatorydemyelinatingpolyneuropathy.</p>
+  <div class="lg" id="lg"></div>
+</div></section>
+
+<style>
+footer{background:var(--honey);color:#2b1a06;border-top:3px solid var(--ink);font-size:15px}
+footer a{color:#2b1a06;font-weight:800}
+footer p{margin:0 0 8px;max-width:80ch}
+</style>
+<footer class="band"><div class="wrap">
+  <p><b>The Hive Lexicon</b> is an unofficial fan project. It is not affiliated with, endorsed by, or sponsored by Bean's Can or Roblox Corporation.</p>
+  <p>Word lists and game details are adapted from the <a href="https://roblox.fandom.com/wiki/Bean%27s_Can/Spelling_Bee!">Spelling Bee page on the Roblox Wiki</a> (page updated December 9, 2026), community content available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. This page is shared under the same licence.</p>
+</div></footer>
+
+<script>
+{
+const U={C:["Classic","#8a8a8a","First words in the game"],R:["Rework update","#e02424","June 14, 2025"],O:["Old map revert update","#108080","September 13, 2025"],J:["Added Jun–Sep 2025","#2e9e44","Between June 14 and September 13, 2025"],H5:["Halloween update 2025","#ff9800","October 25, 2025"],X1:["Christmas 2025, part 1","linear-gradient(135deg,#2f7336 50%,#aa3a38 50%)","December 6, 2025"],X2:["Christmas 2025, part 2","repeating-linear-gradient(135deg,#bb2528 0 4px,#fff 4px 8px)","December 20, 2025"],N:["New Year's update","#2347e0","January 24, 2026"],E:["Easter update","linear-gradient(45deg,#ffb6c1,#fffacd,#add8e6,#dda0dd)","April 26, 2026"],K:["Chaos update","linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet)","June 27, 2026"],W:["Word Wednesday","#4b0082","Weekly drops, Jul 29 – Aug 26 and Oct 14, 2026"],H6:["Halloween update 2026","#ff4500","November 12, 2026 · all but one without audio"]};
+const LV=[
+["Beginner","#43b047",6,`Aim|K
+Air / Heir|O
+Baby|O
+Bad|O
+Bag|O
+Ba(l/w)l|R
+Bar|H5
+Bare / Bear|H6|no audio
+Bat|O
+Bed|E
+Be(e)|H5
+Bell / Belle|H6|no audio
+Best|O
+Big|O
+Bird|R
+Blue / Blew|R
+Boat|H6|no audio
+Book|R
+Box|H6
+Bug|O
+Bus|H5
+Cake|R
+Car|R
+Cat|R
+Cool|C
+Cow|E
+Cry|O
+Cup|H5
+Dad|R
+Dog|R
+Door|E
+Drum|H6|no audio
+Duck|C
+Eat|O
+Egg|E
+Elf|X2
+End|O
+(A/E)ye|O|"Aye" added Halloween 2025
+Face|O
+Fire|O
+Fish / Phish|R|"Phish" added Christmas 2025 pt 2
+Five|E
+Food|E
+Foot|O
+Four / For / Fore|E
+Fox|H6|no audio
+Frog|H6|no audio
+Go|E
+Gold|C
+Hand|O
+Hat|E
+Hen|H6|no audio
+Hot|H6|no audio
+Ink|C|demoted in New Year's update
+Job|E
+Jog|E
+Key / Quay|H6|no audio
+Kiss|C
+Knows / Nose|H6
+Lad|W|Week 4
+Lamp|H6
+Leg|H6
+Lip|K
+Map|H6|no audio
+Milk|R
+Mix|C
+Mom|R
+Moon|R
+Mug|O
+Newb / Noob|C
+Nut|H6|no audio
+One / Won|E
+Owl|W|Week 3
+Pan|E
+Pen|H6|no audio
+Pi(e)|C
+Pig|H6|no audio
+Pink|R
+Pot|W|Week 5
+Rain / Reign / Rein|R|"Reign" added Halloween 2025, "Rein" added Easter 2026
+Rat|O
+Re(a)d|R
+(W)ring|H6|no audio
+Ruby|C
+Run|O
+Sad|H6|no audio
+Sit|H5
+Size / Sighs|C|"Sighs" added in Old map revert update
+Snow|R
+Soda|C
+Star|R
+Suck|C
+S(o/u)n|O
+Stop|E
+Tag|E
+Tank|C
+Tap|H5
+Three|E
+Town|C
+Toy|H6
+Tree|C
+Try|W|Week 1
+Two / Too / To|E
+Up|W|Week 6
+Water|C
+Wind|C
+Word / Whirred|C|"Whirred" added in New Year's update
+Wow|W|Week 2
+Zoo|C`],
+["Novice","#2f7fe0",8,`Absorb|C
+Admire|H6
+Anchor|H6
+Angel|R
+Ash|C
+Bark|E
+Basket|E
+Be(e/a)n|E
+Bingo|C
+Black|R
+Bomb|E
+Born|W|Week 2
+Boss|O
+Brain|C
+Brake / Break|H6
+Bre(a)d|E
+Brown|E
+Bunny|E
+Burger|C
+Burial|C
+Cabin|C
+Castle|W|Week 1
+Carrot|H6
+Cereal / Serial|H6
+Circle|C
+Clever|C
+Cliff|C
+Clock|E
+Clutch|R
+Comply|C
+Convey|C
+Crowd|C
+Dairy|C
+Defy|C
+D(a)emon|R|"Daemon" added in New Year's update
+Dive|W|Week 4
+Down|W|Week 6
+Dragon|H6
+Echo|C
+Emoji|C
+Erupt|C
+Exert|C
+Exile|C
+Film|C
+Filter|C
+Flower / Flour|C
+Foggy|R
+Forbid|C
+Fry|E
+Gender|C
+Gentle|H6
+Ghost|H5
+Giant|C
+Greedy|C
+Green|R
+Grub|C
+Hair / Hare|E
+Hello|H5
+Honest|H6
+Hotel|C
+House|C
+Human|C
+Hunt|E
+Hungry|C
+Insult|H6
+Intent|C
+Iron|C
+Irony|C
+Jungle|H6
+(K)night|H6
+Lake|E
+Land|H5
+Length|C
+Margin|C
+Melt|X2
+Meow|H5
+Monk|C
+Muscle|H6
+Nest|E
+Noble / Nobel|C
+Obey|H6
+Orange|R
+Park|E
+Pasta|C
+Pear / Pair|C
+Petal|W|Week 5
+Piece / Peace|H6
+Pirate|H6
+Planet|H6
+Power|C
+Prank|C
+Pr(a/e)y|C
+Proof|C
+Puzzle|H6
+Quack|C
+Queen|C|demoted in New Year's update
+Quill|C
+Rally|C
+Random|C
+Reply|C
+Riddle|H6
+Robust|C
+Rocket|H6
+Rot / Wrought|H5
+Scold|H6
+Seed|E
+Shake|C
+Shark|H5
+Sigh / Psi|C|"Psi" added in Old map revert update
+Silent|H6
+Sock|X2
+Spring|E
+State|C
+Stem|K
+Stew|X2
+Still|C
+Stumble|C
+Throne / Thrown|H6
+Trauma|C
+Twin|K
+Twist|C
+Update|C
+V(e/a)in|C
+Wail / Whale|H6
+Walk|O
+Way / Weigh|H5
+White|R
+Wizard|H6
+Workout|C
+Wrist|C
+Zone|W|Week 3`],
+["Moderate","#ffd919",10,`Abolish|C
+Absence|C
+Abstract|C
+Agaric|R
+Agnostic|C
+Akin|C
+Albeit|C
+Alliance|C
+Alphabet|C
+Al(l)right|W|Week 5
+Anatomical|C
+Answer|O
+Appetite|C
+Armo(u)r|C
+Atone|X1
+Automatic|C
+Avalanche|H6
+Await|C
+Bamboo|C
+Bayonet|C
+Be(a/e)ch|E
+Behavio(u)r|H6
+Betray|C
+Biography|C
+Bizarre|C
+Breakthrough|C
+Broccoli|C
+Calendar|H6
+Catalog(ue)|C
+Cemetery|H6
+Center / Centre|C
+Chicken|C
+Chronic|C
+Church|H5
+Cinnamon|H6
+Colossal|H6
+Congratulate|C
+Cooking|C
+Creeper|K
+Crocodile|H6
+Curious|C
+Daffodil|E
+Damage|O
+Debris|C
+Decimal|W|Week 1
+Desperate|H6
+Diesel|C
+Dilate|C
+Dolphin|C
+Enact|C
+Excellent|C
+Familiar|C
+February|H6
+Firefighter|C
+Flavo(u)r|C
+Formidable|C
+Frolic|C
+Furious|C
+Gallant|C
+Garage|K
+Gradual|C
+Growl|E
+Guarantee|H6
+Guideline|C
+Harbo(u)r|R
+Heresy|C
+Hesitate|H6
+Hurricane|H6
+Immobili(s/z)e|C
+Integrity|C
+Ioni(s/z)e|C
+Jaded|N|demoted in Easter update
+Lactose|C
+Larix|K
+Lather|C
+Leafy|X1
+Liable|C
+Lightning|C
+Jewellery / Jewelry|H6
+Judge|W|Week 6
+Magnificent|C
+Meditate|C
+Mischief|H6
+Necessary|H6
+Normal|C
+Nuisance|H6
+Oasis|C
+Obesity|C
+Offender|C
+Overdue / Overdo|C
+Paradox|C
+Password|C
+Persuade|H6
+Pigeon / Pidgin|C
+Plethora|C
+Poised|W|Week 4
+Powder|C
+Present|X2|demoted in New Year's update
+Probably|C
+Pulsar|X1
+Pumpkin|H5
+Pursuit|C
+Purple|E
+Recipient|C
+Refrain|C
+Refugee|C
+Remarkable|C
+Rhubarb|H6
+Rye / Wry|C
+Rooster|E
+Scrutiny|C
+Secret|C
+Seldom|C
+Semicircle|C
+Separate|H6
+Shoulder|W|Week 3
+Sigma|R
+Sincere|H6
+Sleigh / Slay|X2
+Sniffle|C
+Special|C
+Spooky|H5
+Strategic|C
+Subsidy|C
+Sunflower|E
+Swamp|X2
+Syntax|C
+Tangerine|C
+Telepathy|C
+Thesis|C
+Tremendous|C
+Trinity|K
+Twenty|C
+Uncomfortable|C
+Understand|C|demoted in New Year's update
+Vacuum|H6
+Vague|C
+Villain|C
+Voluntary|C
+Walnut|C
+Warrior|C
+Window|C
+Youthful|W|Week 2
+Zombie|H5`],
+["Advanced","#e0302a",12,`Abditive|R
+Abdomen|C
+Abhorrent|C
+Abscond|C
+Accomplishment|C
+Accommodate|C|demoted in New Year's update
+Accumulation|C
+Acquaintance|H6
+Adolescent|C
+Adversity|R
+Aegis|C|demoted in New Year's update
+Aerodynamic|C
+Agriculture|C
+Ambivalent|H6
+Ampersand|K
+Analeptic|W|Week 1
+Apostrophe|R
+Arcane|E
+Arch(a)eology|H6
+Articulate|C
+Aspiration|C
+Assumption|C
+Asunder|R|demoted in New Year's update
+Asthma|C
+Atmospheric|C
+Authenticity|K
+Beneficiary|C
+Benevolence|C
+Blizzard|X2
+Blossom|E
+Bronchitis|C
+Brusque|C
+Calibration|R
+Callow|E
+Candlelight|X2
+Caustic|C
+Celebration|E
+Champagne|C
+Chandelier|H6
+Charisma|C
+Chlorophyll|C
+Christmas|X2
+Clowder|E
+Cognitive|C
+Colonel / Kernel|C
+Combustible|C
+Commemorate|E
+Commodity|C
+Compulsory|K
+Concentration|C
+Conscientious|H6
+Consumption|C
+Contour|X2
+Controversial|C
+Cuisine|C
+Dauntless|C
+Deployment|C
+Derogatory|C
+Detrimental|C
+Differentiation|E
+Diplomatic|C
+Disappointment|C
+Disconsolate|X1
+Division|X1
+Doctrine|C
+Elaborate|C
+Embarrassment|C
+Embassy|C
+Enchantment|C
+Encore|C
+Endeavo(u)r|C
+Environmental|E
+Epiphany|C
+Epsilon|R
+Erratic|C
+Ethereal|E
+Euphoria|C
+Exaggerate|C
+Excalibur|C
+Exhilarate|H6
+Exorcism|H5
+Expectation|W|Week 2
+Expenditure|C
+Exponential|C
+Extravagant|R
+Fantasy|X2
+Favo(u)rable|C
+Featherweight|X1
+Fictitious|C
+Fjord|C
+Flamboyant|C
+Fluorescent|C
+Forthcoming|C
+Frostbite|X2
+Fruition|H5
+Fugacious|E
+Gastronomic|C
+Gazebo|C
+Germination|E
+Gibberish|C
+Gingerbread|X2
+Glacier|X2
+Gratitude|X1
+Gravestone|H5
+Grotesque|W|Week 5
+Hailstone|X2
+Heritage|C
+Hexagonal|C
+Hibernation|X2
+Hornswoggle|C
+Hospital|K
+Hourglass|C
+Humanitarian|C
+Hydrangea|K
+Hypocritical|W|Week 3
+Hypothesis|C
+Ideological|C
+Idiom|C
+Imminent|C
+Imprisonment|C
+Independence|C
+Indifference|C
+Inhabitant|C
+Insinuate|O|demoted in New Year's update
+Insipid|E
+Integration|E
+Intermediate|C
+Intermission|C
+Introspect|E
+Juxtaposition|C
+Kangaroo|C
+Labyrinth|H6
+Languid|C|demoted in New Year's update
+Legendary|C
+Lieutenant|H6
+Limousine|C
+Livery|R
+Limina|E
+Maintenance|H6
+Mathematician|C
+Medi(a)eval|H6
+Melancholy|C
+Metabolism|X2
+Methodology|C
+Microorganism|C
+Millennium|H6
+Misconception|C
+Mistletoe|X2
+Mosquito|H6
+Multiplication|X1
+Myopic|C
+Nebulous|O
+Necromancer|C
+Negotiation|C
+Neighbo(u)ring|C
+Noctilucent|K
+Nonplussed|C
+Notorious|C
+Obituary|C
+Oblivious|C
+Occurrence|H6
+Opaque|C
+Optimism|C
+Palatine|C
+Pantograph|R
+Paradise|E
+Paragon|E
+Parallel|C
+Parenthesis|K
+Participation|C
+Passionate|C
+Peppermint|C
+Periodically|C
+Perseverance|H6
+Personnel|C
+Pestilence|C
+Phenomenon|C|demoted in Easter update
+Photographer|C
+Pomegranate|C
+Portfolio|C
+Practitioner|C
+Predominantly|C
+Privilege|H6
+Problematic|C
+Proclamation|C
+Procrastinate|C
+Pronunciation|C
+Propaganda|C
+Protocol|X2
+Pygmy|C
+Quartz|W|Week 6
+Ravenous|C
+Recession|C
+Reincarnation|C
+Reliability|C
+Residential|C
+Resilience|C
+Resurrection|R
+Revelation|C
+Rhythm|C
+Ricochet|C
+Sabotage|C
+Sachet / Sashay|C
+Sapphire|C
+Scholarship|C
+Scutoid|W|Week 4
+Scythe|E
+Sentimental|C
+Separation|C
+Shareholder|C
+Significance|C
+Skeleton|H5
+Snowflake|X2
+Solidarity|C
+Spokesperson|C
+Spontaneous|H6
+Steadfast|C
+Stereotype|C
+Succinct|H6
+Supposedly|C
+Surrogate|C
+Surveillance|C
+Susceptible|C
+Syllable|C
+Symmetrical|C
+Systematic|C
+Technological|C
+Tenacious|H6
+Thesaurus|C
+Transaction|C
+Translucent|C
+Transparency|C
+Transportation|C
+Unprecedented|C
+Validity|C
+Venerate|C
+Violation|C
+Vulnerability|C
+Wednesday|C
+Wholeheartedly|C
+Worthwhile|C`],
+["Expert","#8a3fd1",14,`Abacaxi|C
+Abasia|R
+Acculturate|C
+Aforementioned|R
+Aggrandi(s/z)e|C
+Agoraphobia|R
+Agoraphobic|C
+Altruistic|E
+Ambidextrous|C
+Ambiguous|C
+Amylosucrase|W|Week 2
+Anaphylactic|C
+Anemone|C
+Anisosquaric|X1
+Apocryphal|C
+Apothecary|R
+Asphyxiation|C
+Asthenosphere|K
+Astigmatism|C
+Ataraxy|R
+Attorney|C
+Autochthonous|H6
+Bandeau|C
+Belvedere|R
+Betwixt|R
+Blatherskite|X1
+Bodacious|R
+Bogolanfini|C|demoted in New Year's update
+Brucellosis|C
+Bucolic|C
+Cacophony|C
+Calamitous|C
+Calumny|C
+Capoeira|C
+Capricious|C
+Captious|C
+Cerulean|R
+Charcuterie|J
+Chauffeur|C
+Chronological|R
+Cinematographer|R|promoted in Halloween 2025 update
+Clairvoyant|E
+Clandestine|C
+Coalescence|C
+Codicil|C
+Colloquialism|C
+Comeuppance|C
+Commodore|C
+Compunction|C
+Concomitance|W|Week 4
+Congregation|E
+Consanguine|C
+Consummate|O
+Contradistinguish|C|demoted in New Year's update
+Convivial|E
+Correspondence|C
+Counterintuitive|C
+Culvert|R
+Cymotrichous|H6
+Cyrillic|C
+Defenestration|C
+Deleterious|C
+Depilatory|C
+Diminution|O
+Discombobulate|C
+Dodecahedron|C
+Ebullition|E
+Eloquent|C
+Elysian / Elision|C
+Ennui|E
+Epitome|O
+Erroneous|E
+Erudition|E
+Esurient|E
+Ethnomethodology|C|demoted to Genius in Old map revert update, then demoted again in New Year's update
+Evanesce|E
+Extraterrestrial|C
+Facsimile|C
+Fastidious|R
+Fissiparous|R
+Flummox|O
+Foible|E
+Folliculitis|E
+Foraminotomy|K
+Fuchsia|C
+Garrulous|N
+Gentrification|C
+Glaucomatous|C
+Glockenspiel|C
+Gobbled(e/y)gook|C
+Grandiloquent|H5
+Grimoire|K
+Guerdon|H6
+Handkerchief|C
+Harpsichord|R
+H(a)emoglobin|H5
+Heterozygous|C
+Hierarchy|C
+Hom(o)eopathy|C|"Homoeopathy" added in Old map revert update
+Homogeneous|C
+Horticulturist|X1
+Hypermetropia|C
+Iconoclast|C
+Idiosyncratic|E
+Incandescent|C
+Inchoate|C
+Incoagulable|O
+Indefatigable|C
+Ingenious|C
+Irascible|N
+Isometropia|C
+Isthmus|C
+Kaleidoscope|C
+Lachrymose|E
+Latitudinarian|E
+Latitudinarianism|N
+Legislation|C
+Lexicography|C
+Liaison|C
+Loquacious|N
+Lugubrious|X1
+Lymphangiography|H5
+Macabre|C
+Magniloquent|H5
+Malapropism|C
+Martyrdom|C
+Mellifluous|C
+Menagerie|C
+Mendacious|E
+Meretricious|N
+Metempsychosis|E
+Microminiaturi(s/z)ation|X1|"z" spelling added in New Year's update
+Milieu|C
+Min(i/u)scule|C
+Miscellaneous|R
+Mischievous|H6
+Monochromatic|C
+Monosyllabic|C
+Multidimensionality|H5
+Municipal|C
+Myriad|C
+Narcissistic|C
+Nauseous|C
+Neophyte|E
+Neuroplasticity|C
+Nincompoop|E
+Nocturn(e)|R
+Nomenclature|C
+Noumenon|E
+Nutritious|C
+Obfuscation|C
+Occhiolism|E
+Onomatopoeia|C|demoted in New Year's update
+Onychophagia|W|Week 1
+Paradigm|C
+Parliamentary|C
+Paroxysm|C
+Pecuniary|R
+Percipient|E
+Perfidious|E
+Peristerophily|W|Week 3
+Pernicious|N
+Pessimistic|C
+Phantasmagoria|H5
+Pharaoh / Farrow|C
+Phlegm|C
+Photogeochemistry|H5
+Photosynthesis|E
+Pirouette|C
+Pneumatic|C
+Polemic|C
+Polychromatic|O
+Polydactyly|C
+Polymeri(s/z)ation|E
+Predecessor|C
+Prestigious|C
+Psychological|C
+Puerile|C
+Pugnacious|R
+Pycnidium|K
+Quaternary|W|Week 6
+Querimony|C
+Quintessential|H6
+Quixotry|C
+Radiometeorograph|C|demoted to Genius in Halloween 2025 update, then demoted again in New Year's update
+Rambunctious|C
+Rehabilitation|C
+Reminiscence|C
+Rendezvous|C
+Sacrilegious|H6
+Sagacious|C
+Sanguine|O
+Sarcophagus|C
+Schizophrenic|E
+Scintillate|X1
+Semaphore|R
+Sententiously|N
+Sequacious|C
+Sequoia|C
+Silhouette|C
+Simultaneous|C
+Soliloquy|C|demoted in New Year's update
+Sovereignty|C
+Subpoena|C
+Subterranean|C
+Supercentenarian|X1
+Super(s/c)ede|C
+Syllepsis|C
+Symbiosis|C
+Syzygy|C
+Tempestuous|R
+Tetraphobia|R
+Therapeutic|C
+Thermionic|X1
+Thermoluminescence|X1
+Tourniquet|W|Week 5
+Triphosphate|C
+Tumultuous|K
+Ubiquitous|C
+Uncharacteristic|C
+Unintelligible|C
+Vacillate|H6
+Verbatim|C
+Vexatious|C
+Vignette|R
+Vivisepulture|H6
+Xenogeneic|R
+Zephyr|C
+Zygote|C`],
+["Genius","#111111",16,`Abdominothoracic|R
+Absquatulate|C
+Acetaminophen|C
+Achromatophil|C
+Achromatophilia|C
+Acquiesce|C
+Adenosinetriphosphate|H6
+Allotransplantation|C
+Anachronistic|C
+Aneurysmorrhaphy|J
+Antediluvian|C
+Arachibutyrophobia|H6
+Arteriosclerosis|H6
+Arthroereisis|C
+Ascosporogenous|O
+Aspartylglucosaminuria|E
+Autothaumaturgist|C|demoted in New Year's update
+Baccalaureate|C
+Batrachophobia|C
+Borborygmus|C
+Bougainvill(e/i)a|H5
+Bourgeoisie|C
+Buckminsterfullerene|C
+Bureaucracy|C
+Chronopsychophysiology|H5
+Clinicoechocardiographic|O
+Coalworkerspneumoconiosis|E
+Compartmentali(s/z)ation|C
+Countermajoritarianism|R
+Counterrevolutionary|H6
+Craniosynostosis|O
+Cryptoendolithic|J
+Dendrochronology|C
+Deoxyribonucleic|C
+Dichotomi(s/z)ation|C
+Eclaircissement|X1
+Effervescent|X1
+Electroluminescence|H6
+Electronystagmography|W|Week 2
+Electrophysiological|H6
+Electrotelethermometer|R
+Entrepreneur|C
+Ethnopsychopharmacology|H5
+Ferroequinologist|W|Week 3
+Flibbertigibbet|R
+Fossiliferous|C
+Frontoethmoidectomy|O
+Gastroenterologist|C|demoted in New Year's update
+Geitonogamy|R
+Geochronostratigraphical|X1
+Glomerulonephritis|H6
+Glyceraldehyde|C
+Goniosynechialysis|O
+Gubernatorial|C
+Hemispherectomy|R
+Hepatosplenomegaly|H6
+Hieroglyphics|C
+Hyaluronoglucuronidase|W|Week 1
+Hydrochlorofluorocarbon|N
+Hypercholesterolemia|H5
+Hypergammaglobulin(a)emia|X1|"ae" spelling added in New Year's update
+Hypergonadotropic|X1
+Hyperpolysyllabic|J
+Hypoparathyroidism|C
+Immunohistochemistry|H6
+Imperturbability|E
+Incomprehensibility|C
+Infinitesimal|C
+Infundibulum|C
+Institutionali(s/z)ation|C
+Iodochlorohydroxyquinoline|E
+Jurisprudence|C
+Keratoconjunctivitis|W|Week 6
+Labyrinthine|C
+Lepidopterology|C
+Machiavellian|C
+Magnetohydrodynamics|H6
+Mechanotransduction|R
+Methemoglobinemia|N
+Metonymic|R
+Microelectromechanical|H6
+Microspectrophotometry|H6
+Monocotyledonous|E
+Myrmecophilous|W|Week 5
+Morphodifferentiation|X1
+Necrobiosislipoidica|X1
+Neurofibromatosis|H6
+Neuroimmunomodulation|N
+Neuropsychological|C|promoted in Halloween 2025 update
+Oligonucleotide|C|demoted in Old map revert update
+Orthogeosyncline|R
+Pancreaticoduodenectomy|H6
+Panproctocolectomy|O|first listed as "Panprotocolectomy", corrected in Old map revert update
+Parallelogrammatic|C|demoted in Halloween 2025 update
+Paraphernalia|C
+Perspicacious|C
+Phosphatidylcholine|H6
+Photophosphorylation|H6
+Photoreconnaissance|X1|promoted in Christmas 2025 pt 2
+Plasmodiumfalciparum|X2
+Plenipotentiary|C
+Portmanteau|C
+Prestidigitation|C
+Proceleusmatic|X2
+Prognostication|C
+Pseudohyperaldosteronism|X1
+Pseudoparallelodromous|H5
+Pseudoriemannian|X1
+Psychoneuroimmunology|C|demoted in New Year's update
+Psychopharmacotherapy|N
+Psychotomimetic|R
+Pulchritudinous|C
+Pusillanimous|C
+Quasiautobiographical|R
+Quasquicentennial|C
+Quetzalcoatlus|K
+Quindecasyllabic|C
+Quinquagintillion|K
+Quod(da/am)modotative|C|"am" spelling added Word Wednesday week 5
+Radioallergosorbent|O
+Rhinorrhagia|C
+Schistochilaappendiculata|K
+Septicemiccolibacillosis|K
+Serendipity|C
+Sesquipedalian|C
+Spectrophotometer|R
+Subcompartmentali(s/z)ation|C
+Subdermatoglyphic|R
+Supererogatory|C
+Superferromagnetism|C
+Susurration|C
+Temporomandibular|H5
+Thalassophobia|C
+Thermochromatography|H5
+Tintinnabulation|R
+Transinstitutionali(s/z)ation|R
+Trinitrotoluene|X2
+Uncharacteristically|H6
+Utilitarianism|C
+Verisimilitude|C
+Worcestershire|C
+Xanthogranulomatous|E
+Xiphiplastron|H5
+Xylotypographic|C
+Zanthoxylaceae|W|Week 4`],
+["Master","#ffffff",18,`Acetylglucocoroglaucigenin|H5
+Acrocephalopolydactylousdysplasia|N
+Adrenocorticotrop(h)in|C
+Amyotrophiclateralsclerosis|H6|no audio
+Anthropomorphi(s/z)ation|C
+Antidisestablishmentarianism|C
+Antixerophthalmic|R
+Bourgeoisification|C|promoted in Old map revert update
+Bromochlorodifluoromethane|X1
+Canaliculodacryocystorhinostomy|R
+Chargoggagoggmanchauggagoggchaubunagungamaugg|R|shows up in every difficulty when Charg mode is on
+Cholangiocholecystocholedochectomy|H5
+Cholangiopancreatography|R
+Chondromyxohemangioendotheliosarcoma|X2
+Chronicinflammatorydemyelinatingpolyneuropathy|H6
+Congenitalnasalmeningoencephalocele|W|Week 1
+Convolvulaceous|C
+Corticopontocerebellar|R
+Corynebacteriumpseudotuberculosis|N
+Counterimmunoelectrophoresis|R
+Dehydrothiotoluidine|R
+Dermatofibrosarcomaprotuberans|X1
+Dermatofibrosislenticularisdisseminata|E
+Dextrodeorsumversion|R
+Dichlorodiphenyltrichloroethane|O
+Diisopropylfluorophosphate|X2
+Dimethyldioctadecylammoniumchloride|E
+Eellogofusciouhipoppokunurious|O
+Electrocardiographically|H6|no audio
+Electroencephalographically|H6|no audio
+Encephalocraniocutaneouslipomatosis|H5
+Erythrocytapheresis|R
+(O)Esophagogastroduodenoscopy|E|"Oe" spelling added in Chaos update
+Ferriprotoporphyrin|R
+Floccinaucinihilipilification|C
+Fluorotetraferriphlogopite|X1
+Fructosebisphosphatetriosephosphatelyase|E
+Funkenzwangsvorstellung|K
+Gastrocnemiosemimembranous|E
+Gegenstandstheorie|R
+H(a)ematospectrophotometrically|H5|"ae" spelling added Christmas 2025 pt 2
+Hexakosioihexekontahexaphobia|J
+Hexanitrohexaazatricyclododecanedione|W|Week 3
+Hippopotomonstrosesquip(p)edaliophobia|C
+Hono(u)rificabilitudinity|C
+Hypothalamicpituitaryadrenocortical|H5
+Immunoelectrochemiluminescence|X1
+Inositolphosphorylceramide|O
+Juxtaanastomoticneointimalhyperplasia|W|Week 6
+Laparohysterosalpingooophorectomy|H5
+Laryngotracheobronchitis|R
+Loncastuximabtesirine|O
+Lymphangioleiomyomatosis|H5
+Micropachycephalosaurus|X2
+Neohesperidindihydrochalcone|X2
+Nicotinamideadeninedinucleotide|H6|no audio
+Nonanonacontanonactanonaliagon|H5
+Nucleotidylexotransferase|H5
+Orotatephosphoribosyltransferase|N
+Otorhinolaryngological|C
+Paroxysmalnocturnalh(a)emoglobinuria|E
+Percutaneousendoscopicgastrostomy|K
+Phosphatidylethanolamine|H6|no audio
+Phosphoenolpyruvatecarboxykinase|H6|no audio
+Phosphorodiamidatemorpholinooligomer|E
+Photoplethysmography|R
+Pneumoencephalography|C
+Pneumonoultramicroscopicsilicovolcanoconiosis|R
+Polyphiloprogenitive|C
+Pseudopseudohypoparathyroidism|C
+Pseudorhombicuboctahedron|R
+Psychoneuroendocrinological|C
+Psychophysicotherapeutics|C
+Pyrrolizidinealkaloidosis|J
+Reninangiotensinaldosterone|W|Week 2
+Ribulosebisphosphatecarboxylaseoxygenase|X2
+Scaphotrapeziotrapezoidosteoarthritis|E
+Sclerectoiridectomy|R
+Spectrophotofluorometry|R
+Sphenopalatineganglioneuralgia|J
+Sphygmomanometer|R
+Stereoelectroencephalography|R
+Subacutesclerosingpanencephalitis|W|Week 5
+Sulfoquinovosyldiacylglycerol|W|Week 4
+Supercalifragilisticexpialidocious|C
+Thymicstromallymphopoietin|K
+Thyroparathyroidectomy|J
+Tonsillopharyngitis|R
+Uridinediphosphateglycosyltransferase|K
+Uvulopalatopharyngoplasty|X2
+Ventriculocisternostomy|R
+Xanthogranulomatouspyelonephritis|E
+Zoanthroprosopometamorphopsia|E`]];
+
+const cap=s=>s?s[0].toUpperCase()+s.slice(1).toLowerCase():s;
+const expand=p=>{const m=p.match(/\(([^()]*)\)/);if(!m)return[p];let o=m[1].split('/');if(o.length===1)o=['',o[0]];return o.flatMap(x=>expand(p.replace(m[0],x)))};
+const variants=w=>[...new Set(w.split(/\s*\/\s*(?![^(]*\))/).flatMap(expand).map(cap))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dotBg=k=>U[k][1];
+
+const ALL=[];
+LV.forEach(([name,col,stars,txt],li)=>{txt.trim().split('\n').forEach(line=>{let[w,u,n='']=line.split('|');if(u==='H6'&&!n.includes('no audio')&&w!=='Chronicinflammatorydemyelinatingpolyneuropathy')n=n?n+', no audio':'no audio';const v=variants(w);ALL.push({w,u,n,li,v,show:v.join(' / '),na:n.includes('no audio'),key:v.join(' ').toLowerCase()})})});
+
+const $=id=>document.getElementById(id);
+let cur=0;
+
+/* hero comb */
+const comb=$('comb');{
+  const r=72,h=r*Math.sqrt(3)/2,pts=(cx,cy,s)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return(cx+s*Math.cos(a)).toFixed(1)+','+(cy+s*Math.sin(a)).toFixed(1)}).join(' ');
+  const pos=[[110,150],[110+2*h,150],[110+4*h,150],[110+6*h,150],[110+h,150+1.5*r],[110+3*h,150+1.5*r],[110+5*h,150+1.5*r]];
+  let s='<path d="M20 90 C 120 20, 260 60, 330 40 S 520 10, 560 70" fill="none" stroke="#2b1a06" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/>';
+  LV.forEach(([name,col],i)=>{const[x,y]=pos[i],cnt=ALL.filter(a=>a.li===i).length,dark=i===5;
+    s+=`<g class="cell" tabindex="0" role="button" aria-label="Open ${name} words" data-i="${i}"><polygon points="${pts(x,y+5,r-4)}" fill="#2b1a06" opacity=".28"/><polygon class="face" points="${pts(x,y,r-4)}" fill="${col}" stroke="#2b1a06" stroke-width="4"/><polygon points="${pts(x,y-4,r-22)}" fill="#fff" opacity=".18"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="${name.length>7?19:21}" fill="${dark?'#ffd560':'#2b1a06'}">${name}</text><text x="${x}" y="${y+24}" text-anchor="middle" font-size="17" fill="${dark?'#ffd560':'#2b1a06'}" opacity=".85">${cnt} words</text></g>`});
+  s+=`<g class="bee"><g transform="translate(565 62) rotate(-12)"><ellipse cx="-10" cy="-20" rx="16" ry="11" fill="#fff" stroke="#2b1a06" stroke-width="3" opacity=".9"/><ellipse cx="10" cy="-22" rx="14" ry="10" fill="#fff" stroke="#2b1a06" stroke-width="3" opacity=".9"/><ellipse cx="0" cy="0" rx="30" ry="21" fill="#ffd560" stroke="#2b1a06" stroke-width="3.5"/><path d="M-9 -19 Q-14 0 -9 19 M5 -20 Q0 0 5 20" stroke="#2b1a06" stroke-width="7" fill="none"/><circle cx="20" cy="-5" r="3.5" fill="#2b1a06"/><path d="M-30 0 l-10 0" stroke="#2b1a06" stroke-width="3.5" stroke-linecap="round"/><path d="M25 -17 q6 -14 16 -12 M17 -19 q2 -15 10 -17" stroke="#2b1a06" stroke-width="2.5" fill="none"/></g></g>`;
+  comb.innerHTML=s;
+  const go=e=>{const g=e.target.closest('.cell');if(!g)return;setTab(+g.dataset.i);$('words').scrollIntoView()};
+  comb.addEventListener('click',go);comb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
+}
+
+/* tabs & filters */
+const tabs=$('tabs');
+tabs.innerHTML=LV.map(([n,c],i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="false"><span class="hx"><b style="background:${c}"></b></span>${n} <small>${ALL.filter(a=>a.li===i).length}</small></button>`).join('')+`<button class="tab" role="tab" data-i="-1" aria-selected="false">All <small>${ALL.length}</small></button>`;
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTab(+b.dataset.i)});
+$('upd').innerHTML='<option value="">All updates</option>'+Object.entries(U).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+function setTab(i){cur=i;for(const b of tabs.children)b.setAttribute('aria-selected',+b.dataset.i===i);render()}
+function render(){
+  const q=$('q').value.trim().toLowerCase(),u=$('upd').value,na=$('na').checked,so=$('sort').value;
+  let list=ALL.filter(a=>(cur<0||a.li===cur)&&(!u||a.u===u)&&(!na||a.na)&&(!q||a.key.includes(q)||a.n.toLowerCase().includes(q)));
+  const L=a=>a.v[0].length;
+  list=list.slice().sort(so==='za'?(a,b)=>b.show.localeCompare(a.show):so==='len'?(a,b)=>L(b)-L(a):so==='short'?(a,b)=>L(a)-L(b):(a,b)=>a.show.localeCompare(b.show));
+  const tot=ALL.filter(a=>cur<0||a.li===cur).length;
+  $('count').textContent=`Showing ${list.length} of ${tot} ${cur<0?'words in every difficulty':LV[cur][0]+' words'}`;
+  $('grid').innerHTML=list.length?list.map(a=>`<button class="w" data-k="${ALL.indexOf(a)}" title="${esc(U[a.u][0])} — tap to hear"><span class="dot" style="background:${dotBg(a.u)}"></span><span><b>${esc(a.show)}</b>${cur<0?`<span class="lvl">${LV[a.li][0]}</span>`:''}${a.n?`<em>${esc(a.n)}</em>`:''}</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">No words match — try a shorter search or clear the filters.</div>';
+}
+['upd','sort','na'].forEach(id=>$(id).addEventListener('change',render));
+let charg=false;
+$('q').addEventListener('input',()=>{if($('q').value.trim().toLowerCase()==='chargoggagoggmanchauggagoggchaubunagungamaugg'){charg=!charg;toast(charg?'Charg mode activated! >:)':'Charg mode deactivated! :)',charg?'#ff5252':'#5ee27a');$('q').value=''}render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.w');if(b)say(ALL[+b.dataset.k].v[0])});
+let tt;function toast(m,c){const t=$('toast');t.textContent=m;t.style.color=c;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* speech */
+const canSpeak='speechSynthesis' in window;
+function say(w,rate=0.9){if(!canSpeak){toast('Your browser has no built-in voice','#ffd560');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}catch(e){toast('Speech is blocked here','#ffd560')}}
+
+/* practice */
+$('pdiff').innerHTML=LV.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')+'<option value="-1">Mixed (all)</option>';
+let st={streak:0,best:0,right:0,tries:0},word=null,hinted=0;
+try{st.best=+localStorage.getItem('hiveBest')||0}catch(e){}
+function next(){const d=+$('pdiff').value,pool=ALL.filter(a=>d<0||a.li===d);word=pool[Math.floor(Math.random()*pool.length)];hinted=0;$('hint').textContent=canSpeak?'':'No voice available — use Hint to see letters.';$('ans').value=''}
+function upd(){$('sStreak').textContent=st.streak;$('sBest').textContent=st.best;$('sRight').textContent=st.right;$('sAcc').textContent=st.tries?Math.round(st.right/st.tries*100)+'%':'–'}
+$('pdiff').addEventListener('change',()=>{next();$('fb').textContent='New difficulty — press Hear word.'});
+$('hear').addEventListener('click',()=>{if(!word)next();say(word.v[0]);$('ans').focus()});
+$('slow').addEventListener('click',()=>{if(!word)next();say(word.v[0],0.55);$('ans').focus()});
+$('hintb').addEventListener('click',()=>{if(!word)next();hinted++;const w=word.v[0];$('hint').textContent=hinted===1?`${w.length} letters, starts with “${w[0]}”`:`Letters (shuffled): ${w.toUpperCase().split('').sort(()=>Math.random()-.5).join(' ')}`});
+$('skip').addEventListener('click',()=>{if(!word)next();st.tries++;st.streak=0;$('fb').innerHTML=`<span class="bad">It was “${esc(word.show)}”.</span> Next word ready.`;upd();next()});
+$('pform').addEventListener('submit',e=>{e.preventDefault();if(!word){next();say(word.v[0]);return}const a=$('ans').value.trim().toLowerCase();if(!a)return;st.tries++;
+  if(word.v.some(v=>v.toLowerCase()===a)){st.right++;st.streak++;if(st.streak>st.best){st.best=st.streak;try{localStorage.setItem('hiveBest',st.best)}catch(e){}}$('fb').innerHTML=`<span class="good">Correct! “${esc(word.show)}”</span> — next one is playing.`;upd();next();setTimeout(()=>say(word.v[0]),700)}
+  else{st.streak=0;$('fb').innerHTML=`<span class="bad">Eliminated!</span> You typed “${esc($('ans').value.trim())}”, the word was “${esc(word.show)}”.`;upd();next()}});
+upd();
+
+/* rewards & legend */
+$('starT').innerHTML=LV.map(([n,c,s])=>`<tr><td><span class="hx" style="margin:0 8px -2px 0"><b style="background:${c}"></b></span>${n}</td><td class="n">${s}</td></tr>`).join('');
+const pill=(arr)=>arr.map(([n,r])=>`<span class="pill">${n} <small>${r}</small></span>`).join('');
+$('fx').innerHTML=pill([["Default","Common"],["Fade","Common"],["Hole","Uncommon"],["Tomato","Uncommon"],["Anvil","Rare"],["Boulder","Rare"],["Hook","Rare"],["Explosion","Epic"],["Glitch","Epic"],["Anomaly","Epic"],["Dragon","Golden"],["Duck","Golden"],["Helicopter","Golden"],["UFO","Golden"],["Lightning","Godly"],["Laser","Godly"],["Black Hole","Godly"],["Orb","Godly"]]);
+$('fonts').innerHTML=pill([["Comic Neue Angular","Common"],["Creepster","Common"],["Fondamento","Common"],["Kalam","Common"],["Patrick Hand","Common"],["Source Sans Pro","Common"],["Roman Antique","Uncommon"],["Amatic SC","Uncommon"],["Grenze Gotisch","Uncommon"],["Merriweather","Rare"],["Special Elite","Rare"],["Permanent Marker","Rare"],["Denk One","Epic"],["Fredoka One","Epic"],["Bangers","Golden"],["Indie Flower","Golden"],["Luckiest Guy","Godly"],["Press Start 2P","Godly"]]);
+$('lg').innerHTML=Object.entries(U).map(([k,[n,c,d]])=>`<div><span class="dot" style="background:${c}"></span><span><b>${esc(n)}</b><small>${esc(d)} · ${ALL.filter(a=>a.u===k).length} words</small></span></div>`).join('');
+
+setTab(0);
+}
+</script>
+</body>
+</html>
